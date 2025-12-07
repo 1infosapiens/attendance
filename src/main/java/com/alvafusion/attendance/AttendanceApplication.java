@@ -21,17 +21,19 @@ import org.springframework.data.redis.connection.jedis.JedisClientConfiguration;
 import org.springframework.data.redis.connection.jedis.JedisClientConfiguration.JedisClientConfigurationBuilder;
 import org.springframework.data.redis.connection.jedis.JedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.web.config.EnableSpringDataWebSupport;
+import org.springframework.data.web.config.EnableSpringDataWebSupport.PageSerializationMode;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import com.alvafusion.attendance.configuration.FileStorageProperties;
-import com.alvafusion.attendance.model.Settings;
-import com.alvafusion.attendance.model.User;
+
 import com.alvafusion.attendance.service.SettingService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.module.paramnames.ParameterNamesModule;
 
 @SpringBootApplication
 @EntityScan(basePackages = "com.alvafusion.attendance.model")
+@EnableSpringDataWebSupport(pageSerializationMode = PageSerializationMode.VIA_DTO)
 @EnableJpaRepositories(basePackages = "com.alvafusion.attendance.repository")
 public class AttendanceApplication {
 
@@ -45,6 +47,7 @@ public class AttendanceApplication {
     @Bean
     public CommandLineRunner init(SettingService settingService, BCryptPasswordEncoder passwordEncoder) {
         return args -> {
+            System.err.println(new BCryptPasswordEncoder().encode("attendance"));
             File file = new File(UPLOAD_FOLDER);
             if (!file.exists()) {
                 System.out.println("Does not exist. Creating folder");
@@ -53,7 +56,7 @@ public class AttendanceApplication {
                 System.out.println("Folder already exists.");
             }
 
-            if (settingService.getSettings() == null) {
+           /*  if (settingService.getSettings() == null) {
                 User user = new User();
                 user.setEmail("attendance");
                 user.setPassword(passwordEncoder.encode("attendance"));
@@ -63,7 +66,7 @@ public class AttendanceApplication {
                 settings.setIncludingSunday(false);
                 settings.setSystemUUid(UUID.randomUUID().toString());
                 settingService.saveSettings(settings);
-            }
+            } */
         };
     }
 

@@ -43,7 +43,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @Configuration
 public class MqttConfig {
 
-    private static final String CLIENT_ID = "spring-mqtt-listener";
+    private static final String CLIENT_ID = "spring-mqtt-listenerp";
 
     @Autowired
     private SnapDataRepository snapDataRepository;

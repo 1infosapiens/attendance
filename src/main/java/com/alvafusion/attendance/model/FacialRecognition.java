@@ -16,11 +16,14 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 @Setter
 @Getter
 @Table
 @Entity
+
+@ToString
 public class FacialRecognition {
 
   @Id
@@ -48,7 +51,7 @@ public class FacialRecognition {
   private double compScore;
 
   private String image;
-
+private long userId;
   private int faceId;
 
   private long exitTime;

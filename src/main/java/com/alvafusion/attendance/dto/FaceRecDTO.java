@@ -129,9 +129,9 @@ public class FaceRecDTO implements Serializable {
         facialRecognition.setDeviceIp(deviceIp);
         facialRecognition.setFrpicName(frpicName);
         facialRecognition.setSnapTime(snapTime);
+        facialRecognition.setUserId(Long.parseLong(userId));
         facialRecognition.setDeviceIp(deviceIp);
         facialRecognition.setCompScore(compScore);
-        return facialRecognition;
-        
+        return facialRecognition;        
     }
 }

@@ -1,5 +1,8 @@
 package com.alvafusion.attendance.controller;
 
+import com.alvafusion.attendance.dto.CategoryDTO;
+import com.alvafusion.attendance.dto.LevelDTO;
+import com.alvafusion.attendance.dto.UserDTO;
 import com.alvafusion.attendance.model.Category;
 import com.alvafusion.attendance.model.Device;
 import com.alvafusion.attendance.model.Level;
@@ -7,6 +10,8 @@ import com.alvafusion.attendance.model.Role;
 import com.alvafusion.attendance.model.Settings;
 import com.alvafusion.attendance.model.User;
 import com.alvafusion.attendance.service.SettingService;
+import com.alvafusion.attendance.service.SettingService.AttendanceResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,12 +28,12 @@ public class SettingController {
 
     // Category endpoints
     @PostMapping("/category")
-    public Category saveCategory(@RequestBody Category category) {
+    public AttendanceResponse saveCategory(@RequestBody CategoryDTO category) {
         return settingService.saveCategory(category);
     }
 
     @GetMapping("/categories")
-    public List<Category> getCategories() {
+    public List<CategoryDTO> getCategories() {
         return settingService.getCategories();
     }
 
@@ -62,7 +67,7 @@ public class SettingController {
     }
 
     @GetMapping("/levels")
-    public List<Level> getLevels() {
+    public List<LevelDTO> getLevels() {
         return settingService.getLevels();
     }
 
@@ -72,11 +77,11 @@ public class SettingController {
         return settingService.saveUser(user);
     }
 
-    @GetMapping("/users")
-    public List<User> getUsers() {
+  /*   @GetMapping("/users")
+    public List<UserDTO> getUsers() {
         return settingService.getUsers();
     }
-
+ */
     // Role endpoints
     @PostMapping("/role")
     public Role saveRole(@RequestBody Role role) {

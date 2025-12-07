@@ -32,6 +32,7 @@ public interface OrganisationMemberRepository extends JpaRepository<Organisation
     public List<OrganisationMember> findAbstenteesByLevel(long leve,String date);
 
     Page<OrganisationMember> findByLevel(Level level,Pageable pag);
+    List<OrganisationMember> findByLevel(Level level);
 
-    public Page<OrganisationMember> findByCategory(Category category, Pageable of);
+    public List<OrganisationMember> findByCategory(Category category);
 }

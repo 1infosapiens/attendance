@@ -2,6 +2,9 @@ package com.alvafusion.attendance.model;
 
 import java.time.LocalTime;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,6 +21,7 @@ import lombok.Setter;
 @Table
 @Entity
 public class Category {
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
@@ -26,6 +30,7 @@ public class Category {
     private LocalTime closingTime;
     private boolean hasGuardian;
     @OneToOne
-    @JoinColumn(name = "supervisor_id",updatable = true,insertable = true)
+    @JoinColumn(name = "supervisor_id",insertable = true,updatable = true,nullable = true)
     private OrganisationMember supervisor;
+  
 }

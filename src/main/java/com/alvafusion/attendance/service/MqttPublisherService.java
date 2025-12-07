@@ -159,7 +159,7 @@ public class MqttPublisherService {
                         .setUserName(organisationMember.getOtherNames() + " " + organisationMember.getSurname());
                 UserEnrolRequest.UserInfo info = new UserInfo();
                 info.setName(organisationMember.getOtherNames() + " " + organisationMember.getSurname());
-                userEnrolRequest.setImageContent(organisationMember.getFile64());
+                userEnrolRequest.setImageContent("data:image/jpeg;base64,"+organisationMember.getFile64());
                 userEnrolRequest.setUserInfo(info);
                 userEnrolRequest.setPass(MqttPublisherService.hashWithMD5(device.getPassword()));
                 userEnrolRequest.setRequestId(System.currentTimeMillis());

@@ -21,7 +21,7 @@ public class Level {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
     @OneToOne
-    @JoinColumn(name = "supervisor_id")
+    @JoinColumn(name = "supervisor_id",insertable = true,updatable = true,nullable = true)
     private OrganisationMember supervisor;
 
 }

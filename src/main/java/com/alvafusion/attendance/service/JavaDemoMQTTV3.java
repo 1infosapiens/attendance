@@ -1,6 +1,7 @@
 package com.alvafusion.attendance.service;
 
 import java.time.Instant;
+import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 
 import org.eclipse.paho.mqttv5.client.IMqttToken;
@@ -19,6 +20,8 @@ import com.google.gson.Gson;
 public class JavaDemoMQTTV3 {
 
 public static void main(String[] args) {
+    String ga ="09:00";
+    System.err.println(LocalTime.parse(ga));
         String broker = "tcp://192.168.1.2:1883";
         String clientId = "demo_client";
         String[] topic = {"kkk/H010001190E0100010555",
@@ -99,4 +102,6 @@ public static void main(String[] args) {
         }
     }
 
+
+    
 }

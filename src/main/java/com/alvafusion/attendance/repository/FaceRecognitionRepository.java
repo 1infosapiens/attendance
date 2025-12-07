@@ -8,8 +8,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import com.alvafusion.attendance.dto.MemberAttendanceStat;
 import com.alvafusion.attendance.model.FacialRecognition;
 import com.alvafusion.attendance.model.MemberLateSat;
 import com.alvafusion.attendance.model.OrganisationMember;
@@ -22,41 +24,65 @@ public interface FaceRecognitionRepository extends JpaRepository<FacialRecogniti
     public List<FacialRecognition> findByDateRecorded(LocalDate date);
 @Query(value = """
     SELECT 
-        SUM(minutes_late),
-        (SELECT COUNT(*) 
-         FROM facial_recognition 
-         WHERE member_id = ?1 AND time_status = 'late'),
-        (SELECT COUNT(DISTINCT date_recorded) 
-         FROM facial_recognition 
-         WHERE date_recorded NOT IN (
-             SELECT date_recorded 
-             FROM facial_recognition 
-             WHERE member_id = ?1
-         )),
-        AVG(minutes_late)
-    FROM facial_recognition 
-    WHERE member_id = ?1
+        COALESCE(SUM(minutes_late), 0) AS totalMinutesLate,
+        (
+            SELECT COUNT(*) 
+            FROM facial_recognition fr2
+            WHERE fr2.member_id = :memberId 
+              AND fr2.time_status = 'late'
+        ) AS totalLateDays,
+        (
+            SELECT COUNT(DISTINCT fr3.date_recorded)
+            FROM facial_recognition fr3
+            WHERE fr3.date_recorded NOT IN (
+                SELECT fr4.date_recorded 
+                FROM facial_recognition fr4 
+                WHERE fr4.member_id = :memberId
+            )
+        ) AS totalAbsentDays,
+        COALESCE(AVG(minutes_late), 0) AS averageMinutesLate
+    FROM facial_recognition fr
+    WHERE fr.member_id = :memberId
     """, nativeQuery = true)
-    Object[] findMemberAttendanceStat(long memberId);
+MemberAttendanceStat findMemberAttendanceStat(@Param("memberId") long memberId);
 
-    @Query(value = """
+
+@Query(value = """
     SELECT 
-        SUM(minutes_late),
-        (SELECT COUNT(*) 
-         FROM facial_recognition 
-         WHERE member_id = ?1 AND time_status = 'late' AND month(date_recorded) =?2 AND year(date_recorded)=?3),
-        (SELECT COUNT(DISTINCT date_recorded) 
-         FROM facial_recognition 
-         WHERE date_recorded NOT IN (
-             SELECT date_recorded 
-             FROM facial_recognition 
-             WHERE member_id = ?1 AND month(date_recorded) =?2 AND year(date_recorded)=?3
-         )),
-        AVG(minutes_late)
-    FROM facial_recognition 
-    WHERE member_id = ?1 AND month(date_recorded) =?2 AND year(date_recorded)=?3
+        COALESCE(SUM(fr.minutes_late), 0) AS totalMinutesLate,
+        (
+            SELECT COUNT(*) 
+            FROM facial_recognition fr2
+            WHERE fr2.member_id = :memberId 
+              AND fr2.time_status = 'late' 
+              AND MONTH(fr2.date_recorded) = :month 
+              AND YEAR(fr2.date_recorded) = :year
+        ) AS totalLateDays,
+        (
+            SELECT COUNT(DISTINCT fr3.date_recorded)
+            FROM facial_recognition fr3
+            WHERE MONTH(fr3.date_recorded) = :month 
+              AND YEAR(fr3.date_recorded) = :year
+              AND fr3.date_recorded NOT IN (
+                  SELECT fr4.date_recorded 
+                  FROM facial_recognition fr4
+                  WHERE fr4.member_id = :memberId
+                    AND MONTH(fr4.date_recorded) = :month 
+                    AND YEAR(fr4.date_recorded) = :year
+              )
+        ) AS totalAbsentDays,
+        COALESCE(AVG(fr.minutes_late), 0) AS averageMinutesLate
+    FROM facial_recognition fr
+    WHERE fr.member_id = :memberId 
+      AND MONTH(fr.date_recorded) = :month 
+      AND YEAR(fr.date_recorded) = :year
     """, nativeQuery = true)
-    Object[] findMemberAttendanceStatBYMonth(long memberId,int month,int year);
+MemberAttendanceStat findMemberAttendanceStatByMonth(
+        @Param("memberId") long memberId,
+        @Param("month") int month,
+        @Param("year") int year
+);
+
     public List<FacialRecognition> findByOrganisationMember(OrganisationMember member,Sort sort);
     public List<FacialRecognition> findByDateRecordedAndTimeStatus(LocalDate date,String status);
 

@@ -107,7 +107,7 @@ public class MqttController {
     public OrganisationMember enrolJson(@RequestBody MemberDTO memberDTO) {
         OrganisationMember organisationMember = memberDTO.generateMember();
         try {
-            organisationMember.setFile64("data:image/jpeg;base64,"+memberDTO.getImageToStore());
+            organisationMember.setFile64(memberDTO.getImageToStore());
             String fileName = publisherService.convertBase64ToFile(memberDTO.getImageToStore());
             organisationMember.setImageToStore(fileName);
            
@@ -187,13 +187,13 @@ public class MqttController {
 
 
 
-     @GetMapping(value = "/enrol/data",  produces = MediaType.APPLICATION_JSON_VALUE)
+/*      @GetMapping(value = "/enrol/data",  produces = MediaType.APPLICATION_JSON_VALUE)
     public Page<OrganisationMember> getOrganisationMember(@RequestParam int size,@RequestParam int page) {
       
 
         return oragnisationMemberService.getMembers(page, size);
     }
-
+ */
     @PostMapping(value = "/migrate/data", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<GenericResponse> migrateData(@RequestBody Device device) {
         device = deviceRepository.findById(device.getId()).get();
